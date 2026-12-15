@@ -1,0 +1,386 @@
+{
+  "entities": {
+    "PublicMechanicProfile": {
+      "title": "PublicMechanicProfile",
+      "description": "Publicly visible mechanic shop profile without PII or exact GPS coordinates",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "shopName": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "city": { "type": "string" },
+        "pincode": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "photoData": { "type": "string" },
+        "role": { "type": "string", "enum": ["REGULAR", "VERIFIED", "ADMIN"] },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "DELETION_REQUESTED"] },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "geohash": { "type": "string" },
+        "listedCount": { "type": "integer" },
+        "completedDealsCount": { "type": "integer" },
+        "buyerRatingSum": { "type": "number" },
+        "buyerRatingCount": { "type": "integer" },
+        "sellerRatingSum": { "type": "number" },
+        "sellerRatingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "fullName", "shopName", "state", "district", "city", "pincode",
+        "preferredLanguage", "role", "accountStatus", "approxLat", "approxLng",
+        "geohash", "listedCount", "completedDealsCount", "buyerRatingSum",
+        "buyerRatingCount", "sellerRatingSum", "sellerRatingCount", "createdAt", "updatedAt"
+      ]
+    },
+    "PrivateMechanicAccount": {
+      "title": "PrivateMechanicAccount",
+      "description": "Strictly owner-or-admin isolated PII, phone number, blocked users, and notification preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "shopAddress": { "type": "string" },
+        "shareContactWithBuyers": { "type": "boolean" },
+        "blockedUids": { "type": "array" },
+        "notifyMatchingParts": { "type": "boolean" },
+        "notifyPartRequestReplies": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyModeration": { "type": "boolean" },
+        "notifyVerification": { "type": "boolean" },
+        "notifySecurity": { "type": "boolean" },
+        "deletionRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "mobileNumber", "shareContactWithBuyers", "blockedUids",
+        "notifyMatchingParts", "notifyPartRequestReplies", "notifyMessages",
+        "notifyModeration", "notifyVerification", "notifySecurity",
+        "deletionRequested", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Server/admin managed RBAC admin role registry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "grantedBy", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Extensible mechanic marketplace category taxonomy",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "subcategories": { "type": "array" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "iconKey", "subcategories", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Mobile repair part, display, motherboard, dead phone, or tool listing without private seller PII",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerShopName": { "type": "string" },
+        "sellerVerified": { "type": "boolean" },
+        "title": { "type": "string" },
+        "brand": { "type": "string" },
+        "phoneModel": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "partCondition": { "type": "string", "enum": ["NEW", "USED", "PULL_OUT", "FOR_PARTS", "FAULTY"] },
+        "qualityGrade": { "type": "string", "enum": ["ORIGINAL", "REFURBISHED", "COMPATIBLE", "COPY"] },
+        "workingStatus": { "type": "string", "enum": ["WORKING", "TESTED_BY_SELLER", "UNTESTED", "DEAD", "WATER_DAMAGED", "SHORT", "REPAIRABLE"] },
+        "testingDetails": { "type": "string" },
+        "checklist": { "type": "array" },
+        "priceInr": { "type": "integer" },
+        "negotiable": { "type": "boolean" },
+        "quantity": { "type": "integer" },
+        "deliveryMode": { "type": "string", "enum": ["PICKUP", "SHIPPING", "BOTH"] },
+        "description": { "type": "string" },
+        "photoUrls": { "type": "array" },
+        "videoNote": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" },
+        "pincode": { "type": "string" },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "geohash": { "type": "string" },
+        "searchKeywords": { "type": "array" },
+        "status": { "type": "string", "enum": ["ACTIVE", "SOLD", "PENDING_MODERATION", "REJECTED", "REMOVED"] },
+        "reportCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sellerId", "sellerName", "sellerShopName", "sellerVerified", "title", "brand",
+        "phoneModel", "categoryId", "subcategory", "partCondition", "qualityGrade",
+        "workingStatus", "testingDetails", "checklist", "priceInr", "negotiable",
+        "quantity", "deliveryMode", "description", "photoUrls", "city", "district",
+        "state", "pincode", "approxLat", "approxLng", "geohash", "searchKeywords",
+        "status", "reportCount", "createdAt", "updatedAt"
+      ]
+    },
+    "PartRequest": {
+      "title": "PartRequest",
+      "description": "Mechanic 'Need a Part' request for sourcing unavailable mobile parts",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterShopName": { "type": "string" },
+        "brand": { "type": "string" },
+        "phoneModel": { "type": "string" },
+        "requiredPart": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "preferredQuality": { "type": "string", "enum": ["ORIGINAL", "REFURBISHED", "COMPATIBLE", "COPY", "ANY"] },
+        "maxBudgetInr": { "type": "integer" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" },
+        "pincode": { "type": "string" },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "geohash": { "type": "string" },
+        "radiusKm": { "type": "integer" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "FULFILLED", "CLOSED"] },
+        "replyCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "requesterId", "requesterName", "requesterShopName", "brand", "phoneModel",
+        "requiredPart", "categoryId", "preferredQuality", "maxBudgetInr", "city",
+        "district", "state", "pincode", "approxLat", "approxLng", "geohash",
+        "radiusKm", "description", "status", "replyCount", "createdAt", "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-on-1 buyer and seller conversation thread",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "buyerId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "listingId": { "type": "string" },
+        "listingTitle": { "type": "string" },
+        "listingPriceInr": { "type": "integer" },
+        "lastMessageText": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "unreadByBuyer": { "type": "integer" },
+        "unreadBySeller": { "type": "integer" },
+        "buyerConfirmedDeal": { "type": "boolean" },
+        "sellerConfirmedDeal": { "type": "boolean" },
+        "dealConfirmed": { "type": "boolean" },
+        "blockedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantUids", "buyerId", "sellerId", "buyerName", "sellerName",
+        "lastMessageText", "lastSenderId", "unreadByBuyer", "unreadBySeller",
+        "buyerConfirmedDeal", "sellerConfirmedDeal", "dealConfirmed",
+        "blockedByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message inside a conversation with denormalized participantUids",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "imageData": { "type": "string" },
+        "sharedListingId": { "type": "string" },
+        "sharedListingTitle": { "type": "string" },
+        "readByReceiver": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "conversationId", "participantUids", "senderId", "senderName",
+        "text", "readByReceiver", "createdAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app user notification for matching parts, chat messages, moderation, and verification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "type": { "type": "string", "enum": ["MATCHING_PART", "REQUEST_REPLY", "NEW_MESSAGE", "MODERATION", "VERIFICATION", "SECURITY"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorId", "type", "title", "body", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User abuse or inaccurate listing report",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["LISTING", "USER", "PART_REQUEST"] },
+        "targetId": { "type": "string" },
+        "targetOwnerId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "targetOwnerId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Confirmed buyer or seller review after mutually confirmed offline transaction",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "listingId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "revieweeId": { "type": "string" },
+        "reviewRole": { "type": "string", "enum": ["BUYER_TO_SELLER", "SELLER_TO_BUYER"] },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "reviewerId", "reviewerName", "revieweeId", "reviewRole", "rating", "comment", "publicVisible", "createdAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Admin-reviewed mechanic verification submission keeping documents private",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "shopName": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" },
+        "businessRegNumber": { "type": "string" },
+        "shopProofNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "shopName", "city", "district", "state", "businessRegNumber", "shopProofNote", "status", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit log of sensitive administrative actions",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Global marketplace configuration and rate-limit policy settings",
+      "type": "object",
+      "properties": {
+        "publicReadable": { "type": "boolean" },
+        "maxListingsPerDay": { "type": "integer" },
+        "defaultRadiusKm": { "type": "integer" },
+        "noOnlinePaymentsNotice": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["publicReadable", "maxListingsPerDay", "defaultRadiusKm", "noOnlinePaymentsNotice", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PublicMechanicProfile" },
+      "description": "Public mechanic shop profile without sensitive PII"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateMechanicAccount" },
+      "description": "Private PII, mobile number, blocked users, and notification preferences isolated to owner or admin"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "RBAC admin registry"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Extensible mobile repair part categories"
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Mobile spare parts, displays, motherboards, dead phones, and repair tools"
+    },
+    "/partRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PartRequest" },
+      "description": "Need a Part mechanic requests"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Participant-only buyer-seller conversations"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Participant-only chat messages with denormalized participantUids"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Per-user notifications"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Abuse and inaccurate listing reports"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Post-transaction mechanic reviews linked to mutually confirmed conversations"
+    },
+    "/verificationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Private seller verification applications reviewed by administrators"
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable admin audit logs"
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Global application settings"
+    }
+  }
+}

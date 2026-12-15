@@ -1,0 +1,6 @@
+{
+  "name": "MechBazaar",
+  "description": "Mobile phone repair mechanics marketplace across India for spare parts, displays, motherboards, tools, part requests, and direct buyer-seller chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
